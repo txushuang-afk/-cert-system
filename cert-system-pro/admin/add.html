@@ -1,0 +1,10 @@
+
+<input id=name placeholder=姓名>
+<input id=id placeholder=编号>
+<button onclick=s()>保存</button>
+<script>
+async function s(){
+ await fetch('/api/add',{method:'POST',body:JSON.stringify({name:name.value,id:id.value})});
+ alert('ok');
+}
+</script>

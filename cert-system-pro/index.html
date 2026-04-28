@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>健康证</title>
+</head>
+<body>
+<h2 id="nameVal">姓名</h2>
+<div id="genderVal"></div>
+<div id="idVal"></div>
+<div id="jobVal"></div>
+<div id="addrVal"></div>
+<div id="validityVal"></div>
+<div id="issuerDate"></div>
+
+<script>
+let qrData = '';
+
+function updateTodayDate(){
+ const el=document.getElementById('issuerDate');
+ const d=new Date();
+ el.innerText=`发证日期：${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`;
+}
+
+function updateValidity(){
+ const el=document.getElementById('validityVal');
+ const n=new Date();
+ const e=new Date();
+ e.setFullYear(n.getFullYear()+1);
+ e.setDate(e.getDate()-1);
+ const f=d=>`${d.getFullYear()}-${(d.getMonth()+1).toString().padStart(2,'0')}-${d.getDate().toString().padStart(2,'0')}`;
+ el.innerText=f(n)+' 至 '+f(e);
+}
+
+async function load(){
+ const id=new URLSearchParams(location.search).get('id');
+ if(!id)return;
+ const r=await fetch('/api/cert?id='+id);
+ const d=await r.json();
+ if(!d.name)return;
+
+ nameVal.innerText=d.name;
+ genderVal.innerText=d.gender;
+ idVal.innerText=d.id;
+ jobVal.innerText=d.job;
+ addrVal.innerText=d.address;
+}
+
+updateTodayDate();
+updateValidity();
+load();
+</script>
+</body>
+</html>
