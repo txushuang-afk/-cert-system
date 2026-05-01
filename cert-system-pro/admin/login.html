@@ -1,9 +1,0 @@
-
-<input id=u><input id=p><button onclick=l()>登录</button>
-<script>
-async function l(){
- const r=await fetch('/api/login',{method:'POST',body:JSON.stringify({u:u.value,p:p.value})});
- const d=await r.json();
- if(d.ok){localStorage.t=d.t;location='dashboard.html'}else alert('fail')
-}
-</script>

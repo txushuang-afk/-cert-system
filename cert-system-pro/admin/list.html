@@ -1,9 +1,0 @@
-
-<div id=l></div>
-<script>
-(async()=>{
- const r=await fetch('/api/list');
- const d=await r.json();
- l.innerHTML=d.map(i=>i.name+' '+i.id).join('<br>');
-})();
-</script>
